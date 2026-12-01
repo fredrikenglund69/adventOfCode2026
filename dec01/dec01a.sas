@@ -9,6 +9,40 @@ data in;
 
 run;
  
+proc sql noprint;
+ create table occ as 
+ select rad,count(rad) as no
+ from in
+ group by rad
+ order by calculated no desc 
+ ;
+quit;
+
+data out;
+ set occ;
+ retain prod;
+
+ if _n_ = 1 then prod = rad;
+ else prod = prod * rad;
+
+ if _n_ <= 3;
+run;
+
+/* part 2 */
+proc sort data=occ;
+ by no;
+run;
+
+data out2;
+ set occ;
+ retain prod;
+
+ if _n_ = 1 then prod = rad;
+ else prod = prod * rad;
+
+ if _n_ <= 3;
+run;
+
 /*
 
 */
